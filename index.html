@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 2 — Disney Empire</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0F1923;
+    --bg2: #162230;
+    --card: #1A2B3C;
+    --card2: #1F3347;
+    --gold: #D4A843;
+    --gold-dim: rgba(212,168,67,0.15);
+    --gold-line: rgba(212,168,67,0.25);
+    --blue: #4A9EBF;
+    --blue-dim: rgba(74,158,191,0.12);
+    --red: #C0533A;
+    --red-dim: rgba(192,83,58,0.12);
+    --green: #4A9E7A;
+    --green-dim: rgba(74,158,122,0.12);
+    --purple: #8A6DB5;
+    --purple-dim: rgba(138,109,181,0.12);
+    --text: #D8CDBC;
+    --text-dim: #7A8A96;
+    --text-bright: #EDE5D4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* Page tabs */
+  .tabs {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(15,25,35,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--gold-line);
+    display: flex;
+    align-items: center;
+    padding: 0 32px;
+    gap: 0;
+  }
+
+  .tab-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--gold);
+    letter-spacing: 1px;
+    padding-right: 32px;
+    border-right: 1px solid var(--gold-line);
+    margin-right: 24px;
+    padding-top: 18px;
+    padding-bottom: 18px;
+    white-space: nowrap;
+  }
+
+  .tab-btn {
+    background: none;
+    border: none;
+    color: var(--text-dim);
+    font-family: 'Jost', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 20px 20px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .tab-btn.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  .tab-btn:hover:not(.active) {
+    color: var(--text-bright);
+  }
+
+  /* Pages */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* Class container */
+  .class-wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 56px 24px 100px;
+  }
+
+  /* Class header */
+  .class-header {
+    margin-bottom: 52px;
+  }
+
+  .class-meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  .meta-tag {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold-line);
+    padding: 5px 14px;
+    border-radius: 2px;
+  }
+
+  .meta-time {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--text-dim);
+  }
+
+  .class-header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 700;
+    color: var(--text-bright);
+    line-height: 1.15;
+    margin-bottom: 14px;
+  }
+
+  .class-header h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .class-intro {
+    font-size: 15px;
+    color: var(--text-dim);
+    line-height: 1.8;
+    max-width: 620px;
+    border-left: 2px solid var(--gold-line);
+    padding-left: 20px;
+  }
+
+  /* Section */
+  .section {
+    margin-bottom: 44px;
+  }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .section-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .section-icon.gold { background: var(--gold-dim); }
+  .section-icon.blue { background: var(--blue-dim); }
+  .section-icon.red { background: var(--red-dim); }
+  .section-icon.green { background: var(--green-dim); }
+  .section-icon.purple { background: var(--purple-dim); }
+
+  .section-info {}
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--text-bright);
+    line-height: 1.2;
+  }
+
+  .section-duration {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--text-dim);
+    margin-top: 2px;
+  }
+
+  /* Teacher note */
+  .teacher-note {
+    background: var(--gold-dim);
+    border: 1px solid var(--gold-line);
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  .teacher-note strong {
+    color: var(--gold);
+    font-weight: 600;
+    display: block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  /* Conversation block */
+  .conv-block {
+    background: var(--card);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 12px;
+    border: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .conv-speaker {
+    padding: 10px 18px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .conv-speaker.teacher {
+    background: rgba(74,158,191,0.1);
+    color: var(--blue);
+    border-bottom: 1px solid rgba(74,158,191,0.15);
+  }
+
+  .conv-speaker.student {
+    background: rgba(74,158,122,0.08);
+    color: var(--green);
+    border-bottom: 1px solid rgba(74,158,122,0.12);
+  }
+
+  .conv-speaker.teacher::before { content: '🎙'; font-size: 12px; }
+  .conv-speaker.student::before { content: '💬'; font-size: 12px; }
+
+  .conv-text {
+    padding: 14px 18px;
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--text);
+  }
+
+  .conv-text em {
+    color: var(--text-dim);
+    font-style: italic;
+    font-size: 13px;
+  }
+
+  /* Follow-up questions box */
+  .followup-box {
+    background: var(--card2);
+    border: 1px solid rgba(138,109,181,0.2);
+    border-radius: 6px;
+    padding: 18px 20px;
+    margin-top: 8px;
+  }
+
+  .followup-box .fq-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--purple);
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .followup-box ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .followup-box ul li {
+    font-size: 13.5px;
+    color: var(--text);
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .followup-box ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--purple);
+    font-size: 12px;
+  }
+
+  /* Vocabulary box */
+  .vocab-box {
+    background: var(--card);
+    border: 1px solid rgba(212,168,67,0.15);
+    border-radius: 6px;
+    padding: 18px 20px;
+    margin-bottom: 12px;
+  }
+
+  .vocab-box .v-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+  }
+
+  .vocab-item {
+    background: var(--gold-dim);
+    border-radius: 4px;
+    padding: 10px 14px;
+  }
+
+  .vocab-word {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-bright);
+    display: block;
+    margin-bottom: 3px;
+  }
+
+  .vocab-def {
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.4;
+  }
+
+  /* Timeline mini */
+  .time-bar {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+  }
+
+  .time-seg {
+    flex: 1;
+    min-width: 80px;
+    background: var(--card);
+    border-radius: 4px;
+    padding: 10px 12px;
+    border-top: 3px solid transparent;
+    font-size: 11px;
+  }
+
+  .time-seg.gold { border-top-color: var(--gold); }
+  .time-seg.blue { border-top-color: var(--blue); }
+  .time-seg.green { border-top-color: var(--green); }
+  .time-seg.purple { border-top-color: var(--purple); }
+  .time-seg.red { border-top-color: var(--red); }
+
+  .time-seg-label {
+    color: var(--text-dim);
+    display: block;
+    margin-bottom: 2px;
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .time-seg-name {
+    color: var(--text-bright);
+    font-weight: 500;
+    font-size: 12px;
+  }
+
+  .time-seg-min {
+    color: var(--text-dim);
+    font-size: 10px;
+    margin-top: 2px;
+  }
+
+  /* Closing note */
+  .closing-card {
+    background: var(--gold-dim);
+    border: 1px solid var(--gold-line);
+    border-radius: 8px;
+    padding: 24px 28px;
+    text-align: center;
+  }
+
+  .closing-card p {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.8;
+  }
+
+  .closing-card strong {
+    color: var(--gold);
+  }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-line), transparent);
+    margin: 36px 0;
+  }
+</style>
+<body>
+<div id="class2" style="display:block">
+  <div class="class-wrap">
+
+    <div class="class-header">
+      <div class="class-meta">
+        <span class="meta-tag">Week 2 · Class 2</span>
+        <span class="meta-time">60 minutes · Private · Conversation</span>
+      </div>
+      <h1>Disney's Global Empire —<br><em>Understanding the World They're Entering</em></h1>
+      <p class="class-intro">
+        The student now knows Walt's story. This class zooms out — from the man to the machine he built. The goal is for the student to truly grasp the scale of Disney and feel the weight of being part of it. This is also where they start connecting the empire to their own role in it.
+      </p>
+    </div>
+
+    <!-- Flow overview -->
+    <div class="time-bar">
+      <div class="time-seg gold">
+        <span class="time-seg-label">Opening</span>
+        <span class="time-seg-name">Bridge from W1</span>
+        <span class="time-seg-min">~10 min</span>
+      </div>
+      <div class="time-seg blue">
+        <span class="time-seg-label">Part 1</span>
+        <span class="time-seg-name">The Scale</span>
+        <span class="time-seg-min">~15 min</span>
+      </div>
+      <div class="time-seg green">
+        <span class="time-seg-label">Part 2</span>
+        <span class="time-seg-name">The Pieces</span>
+        <span class="time-seg-min">~15 min</span>
+      </div>
+      <div class="time-seg purple">
+        <span class="time-seg-label">Part 3</span>
+        <span class="time-seg-name">My Place In It</span>
+        <span class="time-seg-min">~20 min</span>
+      </div>
+    </div>
+
+    <!-- OPENING -->
+    <div class="section">
+      <div class="section-label">
+        <div class="section-icon gold">✦</div>
+        <div class="section-info">
+          <div class="section-title">Opening — Bridging from Last Week</div>
+          <div class="section-duration">~10 minutes</div>
+        </div>
+      </div>
+
+      <div class="teacher-note">
+        <strong>Teacher note</strong>
+        You ended last class asking the student to think about a moment they kept going when they could have stopped. Start here. This creates continuity, makes the student feel heard, and warms up their voice before the new content begins.
+      </div>
+
+      <div class="conv-block">
+        <div class="conv-speaker teacher">Teacher</div>
+        <div class="conv-text">
+          I want to start right where we left off. Last week I asked you to think about a moment — a time you kept going when you could have stopped. Did anything come to mind this week?
+        </div>
+      </div>
+
+      <div class="conv-block">
+        <div class="conv-speaker student">Student</div>
+        <div class="conv-text">
+          <em>[Student shares their story — listen fully, ask natural follow-ups, validate the experience]</em>
+        </div>
+      </div>
+
+      <div class="followup-box">
+        <span class="fq-label">Depending on what they share, explore with</span>
+        <ul>
+          <li>What made you decide to keep going in that moment? Was it something internal or did someone push you?</li>
+          <li>Looking back now — are you glad you kept going? What would have happened if you hadn't?</li>
+          <li>Walt kept going after losing everything multiple times. Do you see any similarity to your story — even if it's on a smaller scale?</li>
+        </ul>
+      </div>
+
+      <div class="teacher-note" style="margin-top:16px;">
+        <strong>Bridge into the class</strong>
+        "Walt kept going — and because he did, he built something that today is almost impossible to fully describe in size. Today I want us to try to understand exactly what Disney is as a company in 2026. Because when you go to work there, you're not just working at a theme park. You're working inside one of the most powerful companies in the history of entertainment."
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- PART 1 -->
+    <div class="section">
+      <div class="section-label">
+        <div class="section-icon blue">①</div>
+        <div class="section-info">
+          <div class="section-title">Part 1 — The Scale of Disney</div>
+          <div class="section-duration">~15 minutes</div>
+        </div>
+      </div>
+
+      <div class="teacher-note">
+        <strong>Teacher note</strong>
+        Share these numbers as conversation starters, not as statistics. Drop one fact, react to it yourself, then ask the student. The goal is for them to feel surprised, impressed, maybe even a little overwhelmed — in a good way.
+      </div>
+
+      <div class="conv-block">
+        <div class="conv-speaker teacher">Teacher</div>
+        <div class="conv-text">
+          Let me throw something at you. Disney has over 200,000 employees worldwide. That's bigger than most cities. In fact, Walt Disney World alone — just that one resort in Florida — employs around 77,000 people. It's one of the largest single-site employers in the entire United States.<br><br>
+          I always find that number kind of mind-blowing. When you go to Disney World as a guest, you don't feel that. It feels personal. And that's very intentional.
+        </div>
+      </div>
+
+      <div class="followup-box">
+        <span class="fq-label">React and explore</span>
+        <ul>
+          <li>When you hear 77,000 people in one place — what does that feel like to imagine? Does it make the program feel bigger or smaller to you?</li>
+          <li>How do you think a company that large manages to feel personal to each guest? Do you think that's easy or almost impossible?</li>
+          <li>If you were one of 77,000 people — would you feel lost, or excited, or both?</li>
+        </ul>
+      </div>
+
+      <div class="conv-block" style="margin-top:16px;">
+        <div class="conv-speaker teacher">Teacher</div>
+        <div class="conv-text">
+          Disney as a company makes roughly 80 billion dollars a year in revenue. It owns some of the most valuable entertainment brands in the world — not just Disney itself, but Marvel, Pixar, Star Wars through Lucasfilm, National Geographic. And it has its own streaming platform, Disney+, which launched in 2019 and grew to over 100 million subscribers in less than two years.<br><br>
+          Walt started with a mouse on a train. That's what this became.
+        </div>
+      </div>
+
+      <div class="followup-box">
+        <span class="fq-label">Keep the reaction going</span>
+        <ul>
+          <li>Marvel, Star Wars, Pixar — did you know all of those are Disney? How does that change the way you see the company?</li>
+          <li>Disney+ went from zero to over 100 million subscribers in under two years. What does that say about the power of the brand?</li>
+          <li>If Walt could see this today — the streaming, the Marvel universe, the global parks — what do you think he would feel?</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- PART 2 -->
+    <div class="section">
+      <div class="section-label">
+        <div class="section-icon green">②</div>
+        <div class="section-info">
+          <div class="section-title">Part 2 — The Pieces of the Empire</div>
+          <div class="section-duration">~15 minutes</div>
+        </div>
+      </div>
+
+      <div class="teacher-note">
+        <strong>Teacher note</strong>
+        Here you walk through the main arms of the company — but do it through conversation, not a presentation. Pick the ones the student seems most interested in and go deeper there. You don't need to cover everything equally.
+      </div>
+
+      <div class="conv-block">
+        <div class="conv-speaker teacher">Teacher</div>
+        <div class="conv-text">
+          Let's break it down a little. Disney today has a few major arms. The parks and resorts — which is where the College Program lives. Then the film and TV studios, which make movies and series. Then the streaming side with Disney+, Hulu, and ESPN+. And then merchandise — Disney is one of the biggest licensing businesses in the world.<br><br>
+          Out of all of those — which one do you feel most connected to personally? Where does Disney live in your life?
+        </div>
+      </div>
+
+      <div class="conv-block">
+        <div class="conv-speaker student">Student</div>
+        <div class="conv-text">
+          <em>[Student shares — follow their answer into whichever area they mention]</em>
+        </div>
+      </div>
+
+      <div class="followup-box">
+        <span class="fq-label">Depending on their answer, go deeper</span>
+        <ul>
+          <li>If they say parks: What is it about the physical experience — being there — that films or streaming can't give you? Why do you think people still travel thousands of miles for it?</li>
+          <li>If they say films/characters: Which Disney story has stayed with you the most — and why that one specifically?</li>
+          <li>If they say streaming: How has Disney+ changed the way you consume Disney content? Is it the same experience as going to the cinema?</li>
+          <li>What do all these different arms have in common? What's the thing that makes you feel like they're all the same brand?</li>
+        </ul>
+      </div>
+
+      <div class="conv-block" style="margin-top:16px;">
+        <div class="conv-speaker teacher">Teacher</div>
+        <div class="conv-text">
+          What I find interesting is that even with all this — the streaming, the acquisitions, the global scale — the parks are still considered the heart of the company in many ways. They're the most expensive, the most complex, and the most personal part of what Disney does. And they're where you're going to be working.<br><br>
+          The parks are where the brand becomes physical. Where it stops being a screen and starts being a place you can walk inside.
+        </div>
+      </div>
+
+      <div class="followup-box">
+        <span class="fq-label">Explore this idea</span>
+        <ul>
+          <li>What does it mean for a brand to become physical — to turn a story into a place you can walk through? Can you think of any other examples of that?</li>
+          <li>Why do you think the parks are so emotionally powerful, compared to watching a movie at home?</li>
+          <li>As someone who might work there — what part of "making it physical" do you think you'd be responsible for?</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- PART 3 -->
+    <div class="section">
+      <div class="section-label">
+        <div class="section-icon purple">③</div>
+        <div class="section-info">
+          <div class="section-title">Part 3 — My Place in This Empire</div>
+          <div class="section-duration">~20 minutes</div>
+        </div>
+      </div>
+
+      <div class="teacher-note">
+        <strong>Teacher note</strong>
+        This is the most important part of the class — and the most personal. You're helping the student start to place themselves inside the company. This is early days, so don't push for perfect answers. Just get them thinking and feeling. The seed you plant here will grow all the way to the interview.
+      </div>
+
+      <div class="conv-block">
+        <div class="conv-speaker teacher">Teacher</div>
+        <div class="conv-text">
+          Now I want to flip this completely. We've been talking about Disney as this enormous global thing. But you're going to be one person, in one role, in one park. And somehow — Disney expects that one person to carry the whole brand in every single interaction.<br><br>
+          That's a lot of weight to put on someone working a food stand or a ride. What do you think about that?
+        </div>
+      </div>
+
+      <div class="followup-box">
+        <span class="fq-label">Let this unfold naturally</span>
+        <ul>
+          <li>Does that feel like pressure or does it feel like meaning — or both?</li>
+          <li>Have you ever been in a job or situation where you represented something bigger than yourself? What was that like?</li>
+          <li>If a family travels from Brazil to Disney World, saves for two years to be there, and you're the first Cast Member they meet — what does that moment mean? What's your responsibility in it?</li>
+        </ul>
+      </div>
+
+      <div class="conv-block" style="margin-top:16px;">
+        <div class="conv-speaker teacher">Teacher</div>
+        <div class="conv-text">
+          Here's something I want you to think about. Disney is one of the most recognizable brands on the planet. But what people remember — what really stays with them — is almost never the ride or the fireworks. It's usually a moment with a Cast Member. Someone who said something at the right time. Someone who noticed their kid was crying and did something small about it.<br><br>
+          The whole empire — the 80 billion dollars, the Marvel movies, the streaming — all of it leads to that one human moment. And that's going to be you.
+        </div>
+      </div>
+
+      <div class="followup-box">
+        <span class="fq-label">Close the class with these</span>
+        <ul>
+          <li>Have you ever had a moment like that at Disney — or anywhere — where one person made the experience for you? What happened?</li>
+          <li>What kind of Cast Member do you want to be? Not the role — the person. What do you want guests to feel when they interact with you?</li>
+          <li>We talked about Walt starting with nothing and building all of this. You're about to walk into that story. How does that feel right now, honestly?</li>
+        </ul>
+      </div>
+
+      <div class="closing-card" style="margin-top:24px;">
+        <p>
+          Leave the student with this for next week:<br><br>
+          <strong>"Next class we're going to talk about Disney stories — the films, the characters, the worlds. I want you to pick one Disney film or character that means something to you personally, and think about why. Not just 'I liked it' — but really why. What is it saying about life that connects to you?"</strong><br><br>
+          This bridges into Class 3 — Disney's Iconic Stories & Characters.
+        </p>
+      </div>
+    </div>
+
+    <!-- VOCABULARY -->
+    <div class="divider"></div>
+    <div class="section">
+      <div class="section-label">
+        <div class="section-icon gold">V</div>
+        <div class="section-info">
+          <div class="section-title">Vocabulary That May Come Up</div>
+          <div class="section-duration">Introduce naturally, not as a list</div>
+        </div>
+      </div>
+      <div class="vocab-box">
+        <span class="v-label">Key expressions — use in context during conversation</span>
+        <div class="vocab-grid">
+          <div class="vocab-item"><span class="vocab-word">revenue</span><span class="vocab-def">total income a company earns</span></div>
+          <div class="vocab-item"><span class="vocab-word">acquisition</span><span class="vocab-def">buying another company (Marvel, Pixar, etc.)</span></div>
+          <div class="vocab-item"><span class="vocab-word">licensing</span><span class="vocab-def">letting others use your brand for money</span></div>
+          <div class="vocab-item"><span class="vocab-word">to represent</span><span class="vocab-def">to stand for something bigger than yourself</span></div>
+          <div class="vocab-item"><span class="vocab-word">subscriber</span><span class="vocab-def">someone who pays regularly for a service</span></div>
+          <div class="vocab-item"><span class="vocab-word">intentional</span><span class="vocab-def">done on purpose, carefully planned</span></div>
+          <div class="vocab-item"><span class="vocab-word">immersive</span><span class="vocab-def">an experience that surrounds you completely</span></div>
+          <div class="vocab-item"><span class="vocab-word">interaction</span><span class="vocab-def">a moment of contact between two people</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</body></html>
